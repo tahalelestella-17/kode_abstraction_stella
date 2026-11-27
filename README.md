@@ -9,10 +9,8 @@ menggunakan **Bridge Pattern**.
 ---
 
 ## 1. Latar Belakang Masalah
-<!-- 2-3 kalimat. Contoh: toko kecil butuh mencetak struk, laporan, dan nota utang,
-     tetapi media keluarannya berbeda-beda. Tanpa pola yang tepat, kelas bertambah banyak
-     dan sulit dirawat (3 dokumen x 3 media = 9 kelas). -->
-[ISI]
+Toko perlu menghasilkan tiga jenis dokumen (struk penjualan, laporan harian, nota utang) lewat tiga media (printer thermal, PDF, WhatsApp). Jika tiap kombinasi dibuat menjadi satu kelas, dibutuhkan 3 x 3 = 9 kelas, kodenya berulang, dan sulit dikembangkan setiap ada dokumen atau media baru. Proyek ini memakai Bridge Pattern untuk memisahkan dokumen (Abstraction) dari media keluaran (Implementor), sehingga cukup 3 + 3 = 6 kelas dan media dapat diganti kapan saja, termasuk lewat fitur fallback saat media utama gagal.
+
 
 ## 2. Solusi: Bridge Pattern
 Program dipisah menjadi dua sisi yang berdiri sendiri:
@@ -28,34 +26,29 @@ memakai media cadangan jika media utama gagal.
 
 
 ## 3. Struktur Folder
-<!-- Sesuaikan dengan isi repo yang sebenarnya -->
-```
-[nama-repo]/
-├── java/
-│   ├── DokumenTransaksi.java
-│   ├── StrukPenjualan.java
-│   ├── LaporanHarian.java
-│   ├── NotaUtang.java
-│   ├── MediaKeluaran.java
-│   ├── PrinterThermal.java
-│   ├── DokumenPDF.java
-│   ├── WhatsApp.java
-│   ├── MediaFactory.java
-│   ├── config.properties
-│   └── [FILE MAIN / TES]
+
+KELOMPOK2A/
+├── src/
+│   └── main/
+│       └── java/
+│           └── toko/
+│               ├── DokumenTransaksi.java     Abstraction: kelas induk (abstract)
+│               ├── StrukPenjualan.java       Abstraction: struk belanja
+│               ├── LaporanHarian.java        Abstraction: rekap harian
+│               ├── NotaUtang.java            Abstraction: nota utang
+│               ├── MediaKeluaran.java        Implementor: interface (versi sementara)
+│               ├── ContohPenggunaan.java     Contoh pakai: ganti media Printer -> WhatsApp
+│               └── TesAbstraction.java       Pengujian Abstraction (7 tes)
 ├── python/
-│   └── [FILE PYTHON]
+│   └── README.md  
 ├── docs/
-│   ├── class-diagram.png
-│   ├── sequence-diagram.png
 │   └── laporan.pdf
 └── README.md
-```
+
 
 ## 4. Persyaratan
-- Java JDK [VERSI, contoh 17] atau lebih baru
-- Python [VERSI, contoh 3.10] atau lebih baru
-- [Library lain bila ada, contoh: pustaka PDF]
+- Java JDK [VERSI 0.60.0]
+- Python [VERSI 2026.10.0]
 
 ## 5. Cara Menjalankan
 
@@ -63,7 +56,7 @@ memakai media cadangan jika media utama gagal.
 ```bash
 cd java
 javac *.java
-java [NAMA_KELAS_MAIN]
+java [kode_abstraction_stella]
 ```
 
 Untuk pengujian bagian Abstraction:
@@ -74,22 +67,10 @@ java TesAbstraction
 ### Program Python
 ```bash
 cd python
-python [NAMA_FILE].py
+python [kode_abstraction_stella].py
 ```
 
-## 6. Konfigurasi (`config.properties`)
-<!-- Isi sesuai file Dev -->
-```properties
-# contoh, sesuaikan dengan file asli
-media.utama=[printer/pdf/whatsapp]
-media.cadangan=[printer/pdf/whatsapp]
-```
-
-| Kunci | Arti | Nilai yang valid |
-|---|---|---|
-| `[KUNCI]` | [ARTI] | [NILAI] |
-
-## 7. Contoh Penggunaan
+## 6. Contoh Penggunaan
 ```java
 StrukPenjualan struk = new StrukPenjualan(printer, "001", "Stella");
 struk.tambahItem("Beras 5kg", 1, 68000);
@@ -106,7 +87,7 @@ struk.kirim();          // dokumen yang sama, keluar lewat WhatsApp
 [TEMPEL HASIL TERMINAL DI SINI]
 ```
 
-## 8. Pengujian
+## 7. Pengujian
 | No | Skenario | Hasil yang diharapkan | Status |
 |---|---|---|---|
 | 1 | Struk 2 barang | Total Rp 104.000 | [LULUS/GAGAL] |
@@ -118,7 +99,7 @@ struk.kirim();          // dokumen yang sama, keluar lewat WhatsApp
 | 7 | Media null | Ditolak | [LULUS/GAGAL] |
 | 8 | Media utama gagal, fallback aktif | Pindah ke media cadangan | [LULUS/GAGAL] |
 
-## 9. Pembagian Tugas
+## 8. Pembagian Tugas
 | Anggota | Tanggung jawab |
 |---|---|
 | **Abigael** | Analisis dan perancangan sistem, UML Class & Sequence Diagram, program Python, bagian awal laporan, penggabungan hasil |
@@ -126,7 +107,7 @@ struk.kirim();          // dokumen yang sama, keluar lewat WhatsApp
 | **Dev** | Implementor (`MediaKeluaran`, `PrinterThermal`, `DokumenPDF`, `WhatsApp`), `MediaFactory`, `config.properties`, fitur fallback, pengujian, laporan Implementor dan Factory |
 | **Bersama** | Pengujian Java dan Python, README, video demo dan presentasi, pemeriksaan laporan |
 
-## 10. Demo
+## 9. Demo
 Video demonstrasi: [LINK VIDEO]
 
 ## 12. Anggota Tim
