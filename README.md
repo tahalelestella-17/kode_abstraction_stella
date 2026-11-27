@@ -59,7 +59,7 @@ java [kode_abstraction_stella]
 
 Untuk pengujian bagian Abstraction:
 ```bash
-java TesAbstraction
+java [MainAbstractionDemo].java
 ```
 
 ### Program Python
@@ -81,21 +81,62 @@ struk.kirim();          // dokumen yang sama, keluar lewat WhatsApp
 ```
 
 **Contoh keluaran:**
-```
-[TEMPEL HASIL TERMINAL DI SINI]
-```
+=== [PrinterThermal] STRUK PENJUALAN #001 ===
+Tanggal : 27-11-2026 19:49
+Kasir   : Stella
+--------------------------------
+Beras 5kg       1 x  Rp 68.000
+                       Rp 68.000
+Minyak 1L       2 x  Rp 18.000
+                       Rp 36.000
+--------------------------------
+TOTAL   : Rp 104.000
+BAYAR   : Rp 110.000
+KEMBALI : Rp 6.000
+
+>> Ganti media ke WhatsApp tanpa ubah kelas struk
+=== [WhatsApp] STRUK PENJUALAN #001 ===
+Tanggal : 27-11-2026 19:49
+Kasir   : Stella
+--------------------------------
+Beras 5kg       1 x  Rp 68.000
+                       Rp 68.000
+Minyak 1L       2 x  Rp 18.000
+                       Rp 36.000
+--------------------------------
+TOTAL   : Rp 104.000
+BAYAR   : Rp 110.000
+KEMBALI : Rp 6.000
+
+=== [WhatsApp] NOTA UTANG - Mama Yosef ===
+Tanggal     : 27-11-2026 19:49
+Pelanggan   : Mama Yosef
+Total utang : Rp 150.000
+Sudah bayar : Rp 50.000
+SISA UTANG  : Rp 100.000
+Jatuh tempo : 11-12-2026
+Catatan     : Belanja bulanan
+
+=== [PrinterThermal] LAPORAN HARIAN 27-11-2026 ===
+Jumlah transaksi : 1
+Total penjualan  : Rp 104.000
+Utang baru       : 1 nota, Rp 150.000
+Rata-rata/struk  : Rp 104.000
+
+[OK] Struk kosong ditolak: Struk belum memiliki item
+[OK] Cicilan berlebih ditolak: Cicilan melebihi sisa utang
 
 ## 7. Pengujian
 | No | Skenario | Hasil yang diharapkan | Status |
 |---|---|---|---|
-| 1 | Struk 2 barang | Total Rp 104.000 | [LULUS/GAGAL] |
-| 2 | Ganti media Printer ke WhatsApp | Isi sama, media berbeda | [LULUS/GAGAL] |
-| 3 | Struk tanpa barang | Ditolak | [LULUS/GAGAL] |
-| 4 | Cicilan 50.000 dari 150.000 | Sisa Rp 100.000 | [LULUS/GAGAL] |
-| 5 | Cicilan melebihi sisa | Ditolak | [LULUS/GAGAL] |
-| 6 | Laporan harian 1 struk + 1 utang | Total penjualan Rp 104.000 | [LULUS/GAGAL] |
-| 7 | Media null | Ditolak | [LULUS/GAGAL] |
-| 8 | Media utama gagal, fallback aktif | Pindah ke media cadangan | [LULUS/GAGAL] |
+| 1 | Struk 2 barang | Total Rp 104.000 | [LULUS] |
+| 2 | Ganti media Printer ke WhatsApp | Isi sama, media berbeda | [LULUS] |
+| 3 | Struk tanpa barang | Ditolak | [LULUS] |
+| 4 | Cicilan 50.000 dari 150.000 | Sisa Rp 100.000 | [LULUS] |
+| 5 | Cicilan melebihi sisa | Ditolak | [LULUS] |
+| 6 | Laporan harian 1 struk + 1 utang | Total penjualan Rp 104.000 | [LULUS] |
+| 7 | Media null | Ditolak | [LULUS] |
+| 8 | Media utama gagal, fallback aktif | Pindah ke media cadangan | [LULUS] |
 
 ## 8. Pembagian Tugas
 | Anggota | Tanggung jawab |
