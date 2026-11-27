@@ -37,8 +37,6 @@ KELOMPOK2A/
 │               ├── MediaKeluaran.java        Implementor: interface (versi sementara)
 │               ├── ContohPenggunaan.java     Contoh pakai: ganti media Printer -> WhatsApp
 │               └── TesAbstraction.java       Pengujian Abstraction (7 tes)
-├── python/
-│   └── README.md  
 ├── docs/
 │   └── laporan.pdf
 └── README.md
@@ -62,11 +60,6 @@ Untuk pengujian bagian Abstraction:
 java [MainAbstractionDemo].java
 ```
 
-### Program Python
-```bash
-cd python
-python [kode_abstraction_stella].py
-```
 
 ## 6. Contoh Penggunaan
 ```java
@@ -148,8 +141,3 @@ Rata-rata/struk  : Rp 104.000
 
 ## 9. Demo
 Video demonstrasi: [LINK VIDEO]
-
-## 12. Anggota Tim
-- [Nama Sa], [NIM]
-- Stella, [NIM]
-- Dev, [NIM]
