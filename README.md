@@ -1,5 +1,3 @@
-# [NAMA PROYEK: contoh "Sistem Cetak Dokumen Transaksi Toko"]
-
 Sistem pencetakan dokumen transaksi toko (struk penjualan, laporan harian, nota utang)
 yang dapat dikeluarkan lewat berbagai media (printer thermal, PDF, WhatsApp)
 menggunakan **Bridge Pattern**.
